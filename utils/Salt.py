@@ -12,7 +12,6 @@ def decode_string(text):
 def get_encoded_array(js):
     # array of encoded strings with function names and constants, used
     # in various places of the script. One of them is the salt.
-    # Surprizingly, "const e" doesn't change over the versions of the script
     re_constants = "(?:var|let) e=\[((\"[a-zA-Z0-9]+\",)+\"[a-zA-Z0-9]+\")\]"
     match = re.search(re_constants, js)
     return [x.strip('"') for x in match.groups()[0].split(',')]
