@@ -21,14 +21,14 @@ def get_base_offset(js):
     # strings on the array are accessed through specifying its index,
     # and function wrapping the array substracts constant value from
     # index it receives, which is different every script version
-    re_offset = "(?:var|let) [a-z]=[a-z]\(\);return\([a-z]=function\([a-z],[a-z]\){(?:var|let) [a-z]=[a-z]\[[a-z]-=(\d+)\];"
+    re_offset = "{function [a-z]\([a-z],[a-z]\){[a-z]-=(\d+);"
     offset = re.findall(re_offset, js)[0]
     return int(offset)
 
 def get_shift_offsets(js):
     # picking up indexes from the
     # "... parseInt(n(429)) / 1 + parseInt(n(448)) / 2 * ( - parseInt(n(428)) / 3) ..."
-    re_offsets_line = 'if\(\d+==(.+)break;[a-z].push\([a-z].shift\(\)\)}'
+    re_offsets_line = 'if\((?=\d+===?)?(.+)\)break;[a-z].push\([a-z].shift\(\)\)}'
     offsets_line = re.search(re_offsets_line, js).groups()[0]
     re_offsets = 'parseInt\([a-z]\((\d+)\)\)'
     offsets = re.findall(re_offsets, offsets_line)
